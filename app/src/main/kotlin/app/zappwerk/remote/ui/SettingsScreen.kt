@@ -46,6 +46,7 @@ import app.zappwerk.remote.BuildConfig
 import app.zappwerk.remote.R
 import app.zappwerk.remote.Settings
 import app.zappwerk.remote.ThemeMode
+import app.zappwerk.remote.UpdateState
 
 private const val LICENCES = """Apache License 2.0
 https://www.apache.org/licenses/LICENSE-2.0
@@ -56,7 +57,14 @@ https://www.apache.org/licenses/LICENSE-2.0
 • Connect SDK (webOS registration manifest) – LG Electronics"""
 
 @Composable
-fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(
+    settings: Settings,
+    change: ((Settings) -> Settings) -> Unit,
+    update: UpdateState,
+    updatesAllowed: Boolean,
+    updates: UpdateActions,
+    onBack: () -> Unit,
+) {
     var dialog by rememberSaveable { mutableStateOf<Int?>(null) }
     Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
@@ -82,6 +90,9 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
                     }
                 }
             }
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            Toggle(R.string.set_updates, settings.autoUpdate) { on -> change { it.copy(autoUpdate = on) } }
+            UpdateStatus(update, settings.autoUpdate && !updatesAllowed, updates)
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Link(R.string.privacy) { dialog = R.string.privacy }
             Link(R.string.licences) { dialog = R.string.licences }

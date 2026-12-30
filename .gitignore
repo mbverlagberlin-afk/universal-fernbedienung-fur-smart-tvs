@@ -8,3 +8,5 @@ keystore.properties
 *.jks
 *.keystore
 dist/
+*.p12
+test/update/apk/

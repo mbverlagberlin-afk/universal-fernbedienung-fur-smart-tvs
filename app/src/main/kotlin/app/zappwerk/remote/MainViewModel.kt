@@ -36,6 +36,12 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 class ZappwerkApp : Application() {
     val store by lazy { Store(File(filesDir, "zappwerk.json")) }
+    val updater by lazy { Updater(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        updater.schedule(store.saved.value.settings.autoUpdate)
+    }
 }
 
 data class Search(val running: Boolean = false, val finished: Boolean = false, val found: List<TvDevice> = emptyList())
@@ -45,6 +51,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val appName = app.getString(R.string.app_name)
     private val tvScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    val updater = (app as ZappwerkApp).updater
     val saved: StateFlow<Saved> = store.saved
     val search = MutableStateFlow(Search())
     val current = MutableStateFlow<TvDevice?>(null)
@@ -182,7 +189,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    fun settings(change: (Settings) -> Settings) = store.update { it.copy(settings = change(it.settings)) }
+    fun settings(change: (Settings) -> Settings) {
+        store.update { it.copy(settings = change(it.settings)) }
+        updater.schedule(saved.value.settings.autoUpdate)
+    }
 
     override fun onCleared() {
         controller.disconnect()

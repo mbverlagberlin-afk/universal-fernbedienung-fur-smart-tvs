@@ -93,8 +93,24 @@
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
     <string name="privacy">Datenschutz</string>
-    <string name="privacy_body">Zappwerk spricht nur mit Fernsehern in deinem eigenen Netzwerk. Es gibt kein Konto, keine Werbung und kein Tracking, und es werden keine Daten an uns oder Dritte gesendet.\n\nNamen, Adressen und Kopplungsschlüssel deiner Fernseher liegen nur auf diesem Handy. Sie werden gelöscht, wenn du einen Fernseher entfernst oder die App deinstallierst.</string>
+    <string name="privacy_body">Zappwerk steuert Fernseher direkt in deinem eigenen Netzwerk. Es gibt kein Konto, keine Werbung und kein Tracking.\n\nNamen, Adressen und Kopplungsschlüssel deiner Fernseher liegen nur auf diesem Handy. Sie werden gelöscht, wenn du einen Fernseher entfernst oder die App deinstallierst.\n\nNeue Versionen sucht und lädt die App bei einem technischen Dienstleister in den USA. Dabei wird deine IP-Adresse übertragen. Das automatische Einspielen kannst du in den Einstellungen ausschalten.</string>
     <string name="licences">Open-Source-Lizenzen</string>
     <string name="version">Version %1$s</string>
     <string name="trademarks">Zappwerk ist eine unabhängige App. Samsung, LG, Android TV, Google TV, Roku, Fire TV und App-Namen sind Marken ihrer Inhaber, die mit Zappwerk nicht verbunden sind.</string>
+    <string name="set_updates">Updates automatisch einspielen</string>
+    <string name="update_ask">Soll Zappwerk neue Versionen selbst einspielen?</string>
+    <string name="update_permission">Dafür braucht Zappwerk einmal deine Erlaubnis.</string>
+    <string name="update_allow">Erlauben</string>
+    <string name="update_later">Nicht jetzt</string>
+    <string name="update_ready">Version %1$s ist da</string>
+    <string name="update_install">Einspielen</string>
+    <string name="update_loading">Update wird geladen: %1$d %%</string>
+    <string name="update_checking">Suche nach Updates …</string>
+    <string name="update_current">Du hast die neueste Version %1$s.</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_error_check">Die Suche nach Updates hat nicht geklappt. Prüf dein Internet.</string>
+    <string name="update_error_download">Das Update ließ sich nicht laden. Versuch es später noch einmal.</string>
+    <string name="update_error_invalid">Die geladene Datei ist nicht in Ordnung. Zur Sicherheit wurde sie nicht installiert.</string>
+    <string name="update_error_storage">Auf deinem Handy ist zu wenig Speicher frei.</string>
+    <string name="update_error_install">Android konnte das Update nicht installieren.</string>
 </resources>

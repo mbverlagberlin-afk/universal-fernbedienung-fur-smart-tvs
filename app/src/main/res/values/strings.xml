@@ -94,8 +94,24 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="privacy">Privacy</string>
-    <string name="privacy_body">Zappwerk talks only to TVs in your own network. There is no account, no advertising and no tracking, and no data is sent to us or to third parties.\n\nThe names, addresses and pairing keys of your TVs are stored only on this phone. They are deleted when you remove a TV or uninstall the app.</string>
+    <string name="privacy_body">Zappwerk controls TVs directly in your own network. There is no account, no advertising and no tracking.\n\nThe names, addresses and pairing keys of your TVs are stored only on this phone. They are deleted when you remove a TV or uninstall the app.\n\nThe app looks for new versions and downloads them from a technical service provider in the USA. Your IP address is transmitted in the process. You can switch automatic updates off in the settings.</string>
     <string name="licences">Open-source licences</string>
     <string name="version">Version %1$s</string>
     <string name="trademarks">Zappwerk is an independent app. Samsung, LG, Android TV, Google TV, Roku, Fire TV and app names are trademarks of their owners, who are not connected to Zappwerk.</string>
+    <string name="set_updates">Install updates automatically</string>
+    <string name="update_ask">Let Zappwerk install new versions by itself?</string>
+    <string name="update_permission">Zappwerk needs your permission once.</string>
+    <string name="update_allow">Allow</string>
+    <string name="update_later">Not now</string>
+    <string name="update_ready">Version %1$s is available</string>
+    <string name="update_install">Install</string>
+    <string name="update_loading">Downloading update: %1$d %%</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_current">You have the latest version, %1$s.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_error_check">Could not check for updates. Check your internet connection.</string>
+    <string name="update_error_download">The update could not be downloaded. Try again later.</string>
+    <string name="update_error_invalid">The downloaded file is not valid. It was not installed, to be safe.</string>
+    <string name="update_error_storage">Your phone does not have enough free storage.</string>
+    <string name="update_error_install">Android could not install the update.</string>
 </resources>

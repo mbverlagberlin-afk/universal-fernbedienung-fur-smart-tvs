@@ -20,6 +20,9 @@ data class Settings(
     val keepScreenOn: Boolean = false,
     val touchpad: Boolean = false,
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    val autoUpdate: Boolean = true,
+    /** The user answered the one-time question about automatic updates. */
+    val updateAsked: Boolean = false,
 )
 
 @Serializable

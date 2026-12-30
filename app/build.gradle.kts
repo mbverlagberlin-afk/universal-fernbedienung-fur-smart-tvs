@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// Upload key for Google Play; see README. Without the file, release builds stay unsigned.
+// Signing key; see README. Updates only install when signed with the same key. Without the file, release builds stay unsigned.
 val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
 
@@ -20,8 +20,12 @@ android {
         applicationId = "app.zappwerk.remote"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        // -PbuildNumber and -PupdateUrl are only for testing updates.
+        versionCode = providers.gradleProperty("buildNumber").orNull?.toInt() ?: 2
+        versionName = "1.1.0"
+        val updateUrl = providers.gradleProperty("updateUrl").orNull
+            ?: "https://raw.githubusercontent.com/mbverlagberlin-afk/universal-fernbedienung-fur-smart-tvs/main/update/version.json"
+        buildConfigField("String", "UPDATE_URL", "\"$updateUrl\"")
     }
 
     signingConfigs {

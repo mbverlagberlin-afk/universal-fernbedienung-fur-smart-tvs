@@ -36,31 +36,29 @@ Benötigt JDK 21 (für die Tests) und das Android-SDK mit Plattform 37.1, zum Be
 
 Die UI-Tests legen Bilder aller Ansichten in `app/build/screenshots/` ab.
 
-## Release für Google Play
+## Neue Version herausgeben
 
-1. Einmalig einen Upload-Schlüssel erzeugen und **außerhalb des Repositorys sichern**:
+Die App steht im App Store von OneBerlinMedia: https://oneberlinmedia.de/app-store/#zappwerk
 
-   ```bash
-   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
-   ```
+Sie sucht zweimal am Tag und beim Öffnen in `update/version.json` nach einer neuen Version (`Updater.kt`). Ab Android 12
+spielt sie Updates ohne Rückfrage ein, sobald man es ihr einmal erlaubt hat und solange man sie nicht gerade benutzt.
+Auf älteren Geräten bestätigt man jedes Update. Prüfsumme, Paketname und Signatur müssen stimmen.
 
-2. `keystore.properties` im Projektordner anlegen (wird nicht eingecheckt):
+**Der Signaturschlüssel liegt nicht in diesem Repo.** Ohne ihn sind keine Updates möglich. Zertifikat (SHA-256): `3a3a1f2a…5692`.
 
-   ```properties
-   storeFile=upload.jks
-   storePassword=…
-   keyAlias=upload
-   keyPassword=…
-   ```
+1. `keystore.properties` und `zappwerk.p12` aus der Sicherung holen und in `keystore.properties` den Pfad `storeFile` anpassen.
+   Beide Dateien werden nicht eingecheckt.
+2. In `app/build.gradle.kts` `versionCode` und `versionName` erhöhen.
+3. Bauen und bereitstellen, danach alles auf `main` hochladen:
 
-3. `versionCode` in `app/build.gradle.kts` erhöhen und das Bundle bauen:
+```bash
+./gradlew :app:assembleRelease && python3 update/bereitstellen.py "Was ist neu"
+```
 
-   ```bash
-   ./gradlew :app:bundleRelease
-   ```
+`.github/workflows/update.yml` prüft das Update auf Android 11, 14 und 16.
 
-4. `app/build/outputs/bundle/release/app-release.aab` in der Play Console hochladen.
-   Weiteres in [store/play-store.md](store/play-store.md).
+Für Google Play bräuchte es eine eigene Fassung ohne Updater, weil Google eigene Updates verbietet. Texte und Bilder dafür
+stehen in `store/`.
 
 `targetSdk` ist 36. Ab 37 verlangt Android für Zugriffe im Heimnetz die Laufzeitberechtigung
 `ACCESS_LOCAL_NETWORK`; sie muss vor dem Umstieg eingebaut werden.

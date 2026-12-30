@@ -27,6 +27,8 @@ import app.zappwerk.remote.ui.NumberPad
 import app.zappwerk.remote.ui.RemoteActions
 import app.zappwerk.remote.ui.RemoteScreen
 import app.zappwerk.remote.ui.SettingsScreen
+import app.zappwerk.remote.ui.UpdateActions
+import app.zappwerk.remote.ui.UpdateBar
 import app.zappwerk.remote.ui.ZappwerkTheme
 import app.zappwerk.remote.ui.isIpv4
 import java.io.File
@@ -149,6 +151,27 @@ class UiTest {
         listOf("", "192.168.178", "192.168.178.999", "1.2.3.4.5", "a.b.c.d", "1..2.3").forEach { assertTrue(it, !isIpv4(it)) }
     }
 
-    @Test fun settings() { show { SettingsScreen(Settings(), {}, {}) }; shoot("settings") }
+    @Test fun settings() { show { SettingsScreen(Settings(), {}, UpdateState.Current, false, UpdateActions(), {}) }; shoot("settings") }
+
+    @Test fun updateBarInstalls() {
+        var tapped = false
+        show { UpdateBar(UpdateState.Ready("1.2.0"), ask = true, UpdateActions(install = { tapped = true })) }
+        rule.onNodeWithText("Version 1.2.0 ist da").assertExists()
+        rule.onNodeWithText("Einspielen").performClick()
+        assertTrue(tapped)
+    }
+
+    @Test fun updateBarAsksOnce() {
+        var later = false
+        show { UpdateBar(UpdateState.Current, ask = true, UpdateActions(later = { later = true })) }
+        shoot("update-ask")
+        rule.onNodeWithText("Nicht jetzt").performClick()
+        assertTrue(later)
+    }
+
+    @Test fun readsVersionFileOfTheStore() {
+        val r = Updater.parse("""{"version":"1.2.0","build":3,"apk":"Zappwerk.apk?v=1.2.0","size":5,"sha256":"ab","neu":["x"]}""")
+        assertEquals(Release("1.2.0", 3, "Zappwerk.apk?v=1.2.0", "ab"), r)
+    }
     @Test fun numbers() { show { NumberPad(Key.entries.toSet()) { pressed += it } }; rule.onNodeWithText("7").performClick(); assertEquals(listOf(Key.NUM_7), pressed); shoot("numbers") }
 }
