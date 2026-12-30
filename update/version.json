@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "build": 2,
+  "apk": "Zappwerk.apk?v=1.1.0",
+  "size": 1798417,
+  "sha256": "845a09d785b3a3105fac7f3d8ea91f9ee0d6804460ecafec57bbf2fa090d45a2",
+  "neu": [
+    "Erste Version im App Store",
+    "Steuert Samsung, LG, Android TV, Google TV, Fire TV und Roku"
+  ]
+}
